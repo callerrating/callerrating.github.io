@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Who called me? Checking unknown numbers with CallerRating</title>
+<meta name="description" content="How to check an unknown phone number before you call back, and how developers can query the free CallerRating API and MCP server.">
+<link rel="canonical" href="https://callerrating.github.io/">
+<style>
+body{font:17px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;max-width:720px;margin:0 auto;padding:32px 20px;color:#1d2430;background:#fbfbfa}
+h1{font-size:2rem;line-height:1.2;margin:.2em 0 .6em}h2{margin-top:1.8em;font-size:1.3rem}
+a{color:#1a5fb4}code{background:#eef0f3;padding:1px 5px;border-radius:4px;font-size:.92em}
+pre{background:#1d2430;color:#e8eaed;padding:14px 16px;border-radius:8px;overflow:auto;font-size:.88em}
+footer{margin-top:3em;font-size:.9rem;color:#5b6472;border-top:1px solid #dde1e6;padding-top:1em}
+</style>
+</head>
+<body>
+<header>
+<h1>Who called me? Checking unknown numbers with CallerRating</h1>
+<p>A missed call from a number you don't know is usually one of three things: a business you dealt with, a sales call, or a scam. A thirty-second check tells you which before you call back.</p>
+</header>
+
+<main>
+<h2>Check the number first</h2>
+<p><a href="https://callerrating.com/">CallerRating</a> is a free international "who called me?" lookup. Type the number in international form and you get its type (mobile, landline, premium), the carrier it was issued by, the area, the business it belongs to when one is known, and reviews from people who got the same call, each with a verdict: safe, neutral, annoying or dangerous.</p>
+<p>No sign-in is needed to look a number up. Private persons are never named, and a number can be taken down on request.</p>
+
+<h2>Signs you should not call back</h2>
+<ul>
+<li>The call rang once and stopped: a classic "wangiri" trick to make you return the call to a premium-rate number.</li>
+<li>The caller claims to be your bank or the police and asks you to move money or read out a code.</li>
+<li>The number is foreign and you have no contacts in that country.</li>
+<li>Several reviews on the number's page say "dangerous" or describe the same script.</li>
+</ul>
+<p>If you already picked up and shared something, call your bank on the number printed on your card, not the one that called you.</p>
+
+<h2>For developers: the same data over an API</h2>
+<p>Everything on the site is also available read-only, free and without an API key, within fair rate limits. The <a href="https://callerrating.com/developers">developer docs</a> cover three ways in:</p>
+<ul>
+<li>a REST API described by an <a href="https://callerrating.com/openapi.json">OpenAPI document</a>,</li>
+<li>an <a href="https://callerrating.com/developers/mcp">MCP server</a> for AI assistants (Streamable HTTP, no sign-in),</li>
+<li>an A2A agent for agent-to-agent use.</li>
+</ul>
+<p>A lookup is one request:</p>
+<pre>curl https://callerrating.com/api/v1/numbers/+421905123456</pre>
+<p>To use it from Claude, Cursor or another MCP client, add the server URL <code>https://callerrating.com/mcp</code> and ask "who called me from +421 905 123 456?".</p>
+<p>The API never counts a lookup as a search and never creates a page, so polling it can't push numbers into search results. Numbers removed at their owner's request answer <code>410</code> and should be dropped from your data.</p>
+</main>
+
+<footer>
+<p>More CallerRating pages around the web: <a href="https://sites.google.com/view/callerrating/">CallerRating around the web</a>.</p>
+</footer>
+</body>
+</html>
